@@ -8,6 +8,7 @@ riscritto: niente `push --force`.
 
 | Tag | Punto | Significato |
 |-----|-------|-------------|
+| `v3.10.0-rc1` | merge della PR 12 in `main` (`68eb4e7`, 3/12/2026) | manifold v3.10.0: `/video` (video_loop v1.0.0) e `/regia` (regia_loop v1.0.0), ruolo GPU `dual` per ComfyUI; suite simulata OK tranne `endpoint /vram` (fallisce solo sul PC con le GPU); `/video` provato dal vero 29/11-1/12, `/regia` solo simulato; smoke test `--load` da fare |
 | `v3.9.3` | merge della PR 10 in `main` (`fe3bb2e`, 28/11/2026) | rag_service v1.5.2: toglie i pezzi orfani dei file cancellati e accorciati (B35), RAG ripulito 846 → 327 pezzi; stack riavviato e smoke test `--load` 24/24 su hardware |
 | `v3.9.2` | merge della PR 9 in `main` (28/11/2026) | Open WebUI 0.13.5 fissata, manifold v3.9.1 (memorie fuori dal testo utente), image_loop v2.9.0 (scomposizione della richiesta, controllo per inventario, schede e VRAM in chat), B22-B34; suite completa OK e smoke test `--load` 24/24 su hardware |
 | `v3.9.1` | `main` dopo la PR della versione 2.8.1 (24/11/2026) | primo tag di versione: launcher e manifold v3.9, image_loop v2.8.1 (immagine in chat, B20-B21); smoke test `--load` 24/24 su hardware |
