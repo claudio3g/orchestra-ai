@@ -1,0 +1,644 @@
+{
+ "6": {
+  "inputs": {
+   "text": [
+    "11",
+    0
+   ],
+   "clip": [
+    "31",
+    0
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "Prompt positivo = stile + scena"
+  }
+ },
+ "7": {
+  "inputs": {
+   "text": [
+    "85",
+    0
+   ],
+   "clip": [
+    "31",
+    0
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "Prompt negativo"
+  }
+ },
+ "8": {
+  "inputs": {
+   "tile_size": 768,
+   "overlap": 64,
+   "temporal_size": 4096,
+   "temporal_overlap": 4,
+   "samples": [
+    "55",
+    0
+   ],
+   "vae": [
+    "32",
+    0
+   ]
+  },
+  "class_type": "VAEDecodeTiled",
+  "_meta": {
+   "title": "Decodifica VAE (a blocchi)"
+  }
+ },
+ "30": {
+  "inputs": {
+   "unet_name": "LTX-2.3/ltx-2.3-22b-distilled-1.1-Q5_K_M.gguf"
+  },
+  "class_type": "UnetLoaderGGUF",
+  "_meta": {
+   "title": "Unet Loader (GGUF)"
+  }
+ },
+ "31": {
+  "inputs": {
+   "text_encoder": "gemma_3_12B_it_fp8_scaled.safetensors",
+   "ckpt_name": "LTX-2.3/ltx-2.3-22b-distilled_embeddings_connectors.safetensors",
+   "device": "default"
+  },
+  "class_type": "LTXAVTextEncoderLoader",
+  "_meta": {
+   "title": "Carica codificatore testo audio LTXV"
+  }
+ },
+ "32": {
+  "inputs": {
+   "vae_name": "ltx-2.3-22b-distilled_video_vae.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "Carica VAE"
+  }
+ },
+ "33": {
+  "inputs": {
+   "ckpt_name": "LTX-2.3/ltx-2.3-22b-distilled_audio_vae.safetensors"
+  },
+  "class_type": "LTXVAudioVAELoader",
+  "_meta": {
+   "title": "Audio VAE (serve al modello; l'audio generato NON viene usato)"
+  }
+ },
+ "34": {
+  "inputs": {
+   "model_name": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors"
+  },
+  "class_type": "LatentUpscaleModelLoader",
+  "_meta": {
+   "title": "Carica Modello di Ingrandimento Latent"
+  }
+ },
+ "35": {
+  "inputs": {
+   "frame_rate": 24.0,
+   "positive": [
+    "6",
+    0
+   ],
+   "negative": [
+    "7",
+    0
+   ]
+  },
+  "class_type": "LTXVConditioning",
+  "_meta": {
+   "title": "LTXVConditioning"
+  }
+ },
+ "36": {
+  "inputs": {
+   "img_compression": 18,
+   "image": [
+    "68",
+    4
+   ]
+  },
+  "class_type": "LTXVPreprocess",
+  "_meta": {
+   "title": "LTXV Preprocess"
+  }
+ },
+ "37": {
+  "inputs": {
+   "width": 512,
+   "height": 384,
+   "length": 121,
+   "batch_size": 1
+  },
+  "class_type": "EmptyLTXVLatentVideo",
+  "_meta": {
+   "title": "Stadio 1: mezza risoluzione"
+  }
+ },
+ "38": {
+  "inputs": {
+   "strength": 0.7,
+   "bypass": false,
+   "vae": [
+    "32",
+    0
+   ],
+   "image": [
+    "36",
+    0
+   ],
+   "latent": [
+    "37",
+    0
+   ]
+  },
+  "class_type": "LTXVImgToVideoInplace",
+  "_meta": {
+   "title": "Primo frame stadio 1"
+  }
+ },
+ "39": {
+  "inputs": {
+   "frames_number": 121,
+   "frame_rate": 24,
+   "batch_size": 1,
+   "audio_vae": [
+    "33",
+    0
+   ]
+  },
+  "class_type": "LTXVEmptyLatentAudio",
+  "_meta": {
+   "title": "Audio latent LTXV vuoto"
+  }
+ },
+ "40": {
+  "inputs": {
+   "video_latent": [
+    "38",
+    0
+   ],
+   "audio_latent": [
+    "39",
+    0
+   ]
+  },
+  "class_type": "LTXVConcatAVLatent",
+  "_meta": {
+   "title": "Concatena AV Latent"
+  }
+ },
+ "41": {
+  "inputs": {
+   "noise_seed": [
+    "11",
+    3
+   ]
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "RandomNoise"
+  }
+ },
+ "42": {
+  "inputs": {
+   "cfg": 1.0,
+   "model": [
+    "30",
+    0
+   ],
+   "positive": [
+    "35",
+    0
+   ],
+   "negative": [
+    "35",
+    1
+   ]
+  },
+  "class_type": "CFGGuider",
+  "_meta": {
+   "title": "CFG Guider"
+  }
+ },
+ "43": {
+  "inputs": {
+   "sampler_name": "euler"
+  },
+  "class_type": "KSamplerSelect",
+  "_meta": {
+   "title": "KSamplerSelect"
+  }
+ },
+ "44": {
+  "inputs": {
+   "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+  },
+  "class_type": "ManualSigmas",
+  "_meta": {
+   "title": "Sigma distilled (8 step)"
+  }
+ },
+ "45": {
+  "inputs": {
+   "noise": [
+    "41",
+    0
+   ],
+   "guider": [
+    "42",
+    0
+   ],
+   "sampler": [
+    "43",
+    0
+   ],
+   "sigmas": [
+    "44",
+    0
+   ],
+   "latent_image": [
+    "40",
+    0
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "Stadio 1"
+  }
+ },
+ "46": {
+  "inputs": {
+   "av_latent": [
+    "45",
+    0
+   ]
+  },
+  "class_type": "LTXVSeparateAVLatent",
+  "_meta": {
+   "title": "Separa AV Latente"
+  }
+ },
+ "47": {
+  "inputs": {
+   "samples": [
+    "46",
+    0
+   ],
+   "upscale_model": [
+    "34",
+    0
+   ],
+   "vae": [
+    "32",
+    0
+   ]
+  },
+  "class_type": "LTXVLatentUpsampler",
+  "_meta": {
+   "title": "Upscale x2 -> risoluzione piena"
+  }
+ },
+ "48": {
+  "inputs": {
+   "strength": 1.0,
+   "bypass": false,
+   "vae": [
+    "32",
+    0
+   ],
+   "image": [
+    "36",
+    0
+   ],
+   "latent": [
+    "47",
+    0
+   ]
+  },
+  "class_type": "LTXVImgToVideoInplace",
+  "_meta": {
+   "title": "Primo frame stadio 2"
+  }
+ },
+ "49": {
+  "inputs": {
+   "video_latent": [
+    "48",
+    0
+   ],
+   "audio_latent": [
+    "46",
+    1
+   ]
+  },
+  "class_type": "LTXVConcatAVLatent",
+  "_meta": {
+   "title": "Concatena AV Latent"
+  }
+ },
+ "50": {
+  "inputs": {
+   "positive": [
+    "35",
+    0
+   ],
+   "negative": [
+    "35",
+    1
+   ],
+   "latent": [
+    "46",
+    0
+   ]
+  },
+  "class_type": "LTXVCropGuides",
+  "_meta": {
+   "title": "LTXVCropGuides"
+  }
+ },
+ "51": {
+  "inputs": {
+   "cfg": 1.0,
+   "model": [
+    "30",
+    0
+   ],
+   "positive": [
+    "50",
+    0
+   ],
+   "negative": [
+    "50",
+    1
+   ]
+  },
+  "class_type": "CFGGuider",
+  "_meta": {
+   "title": "CFG Guider"
+  }
+ },
+ "52": {
+  "inputs": {
+   "noise_seed": 42
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "RandomNoise"
+  }
+ },
+ "53": {
+  "inputs": {
+   "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+  },
+  "class_type": "ManualSigmas",
+  "_meta": {
+   "title": "Sigma stadio 2 (rifinitura)"
+  }
+ },
+ "54": {
+  "inputs": {
+   "noise": [
+    "52",
+    0
+   ],
+   "guider": [
+    "51",
+    0
+   ],
+   "sampler": [
+    "43",
+    0
+   ],
+   "sigmas": [
+    "53",
+    0
+   ],
+   "latent_image": [
+    "49",
+    0
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "Stadio 2"
+  }
+ },
+ "55": {
+  "inputs": {
+   "av_latent": [
+    "54",
+    0
+   ]
+  },
+  "class_type": "LTXVSeparateAVLatent",
+  "_meta": {
+   "title": "Separa AV Latente"
+  }
+ },
+ "56": {
+  "class_type": "LoadImageOutput",
+  "inputs": {
+   "image": "video/partenza.png [output]"
+  },
+  "_meta": {
+   "title": "Fotogramma di partenza (da output/)"
+  }
+ },
+ "57": {
+  "inputs": {
+   "fps": 24.0,
+   "images": [
+    "76",
+    0
+   ],
+   "audio": [
+    "91",
+    0
+   ]
+  },
+  "class_type": "CreateVideo",
+  "_meta": {
+   "title": "Crea Video"
+  }
+ },
+ "58": {
+  "inputs": {
+   "filename_prefix": "video/LAVORO/...",
+   "format": "auto",
+   "format.codec": "auto",
+   "codec": "auto",
+   "video": [
+    "57",
+    0
+   ]
+  },
+  "class_type": "SaveVideo",
+  "_meta": {
+   "title": "Salva clip"
+  }
+ },
+ "68": {
+  "inputs": {
+   "mode": "simple",
+   "mode.num_iterations": 6,
+   "cache_iterations": false,
+   "initial_iteration_value": [
+    "56",
+    0
+   ]
+  },
+  "class_type": "StartLoop",
+  "_meta": {
+   "title": "Start Loop (iterazioni = clip)"
+  }
+ },
+ "69": {
+  "inputs": {
+   "accumulate": false,
+   "next_iteration_value": [
+    "75",
+    0
+   ],
+   "terminations.termination0": [
+    "58",
+    0
+   ],
+   "terminations.termination1": [
+    "79",
+    0
+   ]
+  },
+  "class_type": "EndLoop",
+  "_meta": {
+   "title": "Fine ciclo"
+  }
+ },
+ "75": {
+  "inputs": {
+   "batch_index": -1,
+   "length": 1,
+   "image": [
+    "8",
+    0
+   ]
+  },
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "title": "Ultimo frame -> clip successivo"
+  }
+ },
+ "76": {
+  "inputs": {
+   "batch_index": 1,
+   "length": 4096,
+   "image": [
+    "8",
+    0
+   ]
+  },
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "title": "Scarta il frame di aggancio"
+  }
+ },
+ "79": {
+  "inputs": {
+   "filename_prefix": "video/LAVORO/...",
+   "images": [
+    "75",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Salva ultimo frame (ripresa)"
+  }
+ },
+ "80": {
+  "inputs": {
+   "value": "00 | ..."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Copione: 24 scene da 5 s (riga NN = clip NN+1)"
+  }
+ },
+ "81": {
+  "inputs": {
+   "value": "..."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Stile e fisica (uguale per tutti i clip)"
+  }
+ },
+ "85": {
+  "inputs": {
+   "value": "cartoon, anime, illustration, painting, drawing, CGI, 3D render, video game, plastic look, oversaturated colors, floating objects, people walking on water, people flying, levitating, teleporting, people passing through walls, morphing, melting, extra limbs, deformed hands, distorted faces, sudden scene change, jump cut, flicker, jitter, frozen frame, static image, blurry, low quality, text, subtitles, captions, watermark, music, singing, film grain, vintage 1970s look, soft focus, frozen walking pose, a person changing identity, objects changing shape"
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Prompt negativo"
+  }
+ },
+ "11": {
+  "class_type": "ClipBattaglia",
+  "inputs": {
+   "indice_clip": [
+    "68",
+    0
+   ],
+   "secondi_per_clip": 5.0,
+   "usa_immagine": true,
+   "copione": [
+    "80",
+    0
+   ],
+   "stile": [
+    "81",
+    0
+   ],
+   "secondi_per_scena": 5.0,
+   "varianti": ""
+  },
+  "_meta": {
+   "title": "Scena del clip"
+  }
+ },
+ "90": {
+  "class_type": "LTXVAudioVAEDecode",
+  "inputs": {
+   "samples": [
+    "55",
+    1
+   ],
+   "audio_vae": [
+    "33",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Audio del clip (voce e suoni)"
+  }
+ },
+ "91": {
+  "class_type": "TrimAudioDuration",
+  "inputs": {
+   "audio": [
+    "90",
+    0
+   ],
+   "start_index": 0.041666666666666664,
+   "duration": 5.0
+  },
+  "_meta": {
+   "title": "Audio senza il frame di aggancio"
+  }
+ }
+}

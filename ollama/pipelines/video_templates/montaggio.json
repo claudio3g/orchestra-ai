@@ -1,0 +1,15 @@
+{
+ "1": {
+  "class_type": "MontaggioScena",
+  "inputs": {
+   "cartella_clip": "video/LAVORO/clip_1080p",
+   "musica": "",
+   "volume_musica_db": -16.0,
+   "abbassamento_sotto_voce": 8.0,
+   "file_uscita": "video/LAVORO/finale.mp4"
+  },
+  "_meta": {
+   "title": "Montaggio"
+  }
+ }
+}

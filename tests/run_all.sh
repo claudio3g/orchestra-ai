@@ -17,6 +17,7 @@ run "daemon VRAM"            python3 tests/test_vram_daemon.py
 run "manifold"               python3 tests/test_manifold.py
 run "image_loop"             python3 tests/test_image_loop.py
 run "image_loop immagine in chat"  python3 tests/test_image_inline.py
+run "video_loop e rotta /video"   python3 tests/test_video_loop.py
 run "bootstrap filter"       python3 tests/test_bootstrap.py
 run "launcher (scenari S1-S20)"  bash tests/test_launcher.sh
 run "token Pipelines nel DB di Open WebUI"  python3 tests/test_webui_token.py

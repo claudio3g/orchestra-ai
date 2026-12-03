@@ -1,0 +1,189 @@
+{
+ "1": {
+  "class_type": "BozzaBattaglia",
+  "inputs": {
+   "cartella": "video/LAVORO/clip_720p"
+  },
+  "_meta": {
+   "title": "Clip da ingrandire"
+  }
+ },
+ "2": {
+  "class_type": "StartLoop",
+  "inputs": {
+   "mode": "For",
+   "mode.start_iteration_index": 0,
+   "mode.max_iteration": [
+    "1",
+    0
+   ],
+   "mode.step": 1,
+   "cache_iterations": false,
+   "initial_iteration_value": [
+    "1",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Un ciclo per clip"
+  }
+ },
+ "3": {
+  "class_type": "ClipBozza",
+  "inputs": {
+   "cartella": "video/LAVORO/clip_720p",
+   "indice_clip": [
+    "2",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Fotogrammi del clip con il frame di aggancio"
+  }
+ },
+ "4": {
+  "class_type": "AudioClip",
+  "inputs": {
+   "cartella": "video/LAVORO/clip_720p",
+   "indice_clip": [
+    "2",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Audio del clip"
+  }
+ },
+ "5": {
+  "class_type": "SeedVR2LoadDiTModel",
+  "inputs": {
+   "model": "seedvr2_ema_7b_fp8_e4m3fn.safetensors",
+   "device": "cuda:0",
+   "blocks_to_swap": 0,
+   "swap_io_components": false,
+   "offload_device": "cpu",
+   "cache_model": true,
+   "attention_mode": "sdpa"
+  },
+  "_meta": {
+   "title": "SeedVR2 7B"
+  }
+ },
+ "6": {
+  "class_type": "SeedVR2LoadVAEModel",
+  "inputs": {
+   "model": "ema_vae_fp16.safetensors",
+   "device": "cuda:0",
+   "encode_tiled": true,
+   "encode_tile_size": 768,
+   "encode_tile_overlap": 128,
+   "decode_tiled": true,
+   "decode_tile_size": 768,
+   "decode_tile_overlap": 128,
+   "tile_debug": "false",
+   "offload_device": "cpu",
+   "cache_model": true
+  },
+  "_meta": {
+   "title": "VAE SeedVR2"
+  }
+ },
+ "7": {
+  "class_type": "SeedVR2VideoUpscaler",
+  "inputs": {
+   "image": [
+    "3",
+    0
+   ],
+   "dit": [
+    "5",
+    0
+   ],
+   "vae": [
+    "6",
+    0
+   ],
+   "seed": 42,
+   "resolution": 1080,
+   "max_resolution": 0,
+   "batch_size": 21,
+   "uniform_batch_size": true,
+   "color_correction": "lab",
+   "temporal_overlap": 3,
+   "prepend_frames": 0,
+   "input_noise_scale": 0.0,
+   "latent_noise_scale": 0.0,
+   "offload_device": "cpu",
+   "enable_debug": false
+  },
+  "_meta": {
+   "title": "SeedVR2 -> 1440x1080"
+  }
+ },
+ "8": {
+  "class_type": "ImageFromBatch",
+  "inputs": {
+   "batch_index": 1,
+   "length": 4096,
+   "image": [
+    "7",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Scarta il frame di aggancio"
+  }
+ },
+ "9": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "8",
+    0
+   ],
+   "fps": [
+    "1",
+    2
+   ],
+   "audio": [
+    "4",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Clip 1080p con audio"
+  }
+ },
+ "10": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "9",
+    0
+   ],
+   "filename_prefix": "video/LAVORO/clip_1080p/clip",
+   "format": "auto",
+   "codec": "auto"
+  },
+  "_meta": {
+   "title": "Salva clip 1080p"
+  }
+ },
+ "11": {
+  "class_type": "EndLoop",
+  "inputs": {
+   "accumulate": false,
+   "next_iteration_value": [
+    "2",
+    0
+   ],
+   "terminations.termination0": [
+    "10",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Fine ciclo"
+  }
+ }
+}
