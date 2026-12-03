@@ -184,8 +184,22 @@ container_gpu_count() {
 #   argparse rifiuta l'argomento e ComfyUI non parte. Verificato sul PC dell'utente:
 #   `grep -n normalvram ComfyUI/comfy/cli_args.py` non restituisce nulla. Test: tests/test_comfy_flags.sh.
 comfyui_gpu_setup() {
-    local small_flag="${1:-}" role uuid total
+    local small_flag="${1:-}" role uuid total aux
     role="${ORCHESTRA_COMFY_ROLE:-main}"
+    # VIDEO (29/11/2026): ruolo "dual" = ComfyUI vede entrambe le schede, main come cuda:0 e aux come cuda:1
+    # (l'ordine di CUDA_VISIBLE_DEVICES decide la numerazione). Serve ai flussi video che mettono l'encoder di
+    # testo sulla 4060 (SelectCLIPDevice gpu:1). --disable-cuda-malloc e' necessario per LTX-2.3 GGUF.
+    if [ "$role" = "dual" ]; then
+        uuid="$(gpu_for_role main)"; aux="$(gpu_for_role aux)"
+        if [ -n "$uuid" ] && [ -n "$aux" ]; then
+            export CUDA_VISIBLE_DEVICES="${uuid},${aux}"
+            info "ComfyUI su entrambe le GPU: main ${uuid} (cuda:0) + aux ${aux} (cuda:1)"
+            COMFY_MEM_ARGS=(--cuda-device all --disable-cuda-malloc)
+            return 0
+        fi
+        warn "Ruolo GPU 'dual' senza due GPU assegnate: uso main"
+        role="main"
+    fi
     uuid="$(gpu_for_role "$role")"
     if [ -z "$uuid" ] && [ "$role" != "main" ]; then
         warn "Ruolo GPU '${role}' di ComfyUI non assegnato: uso main"

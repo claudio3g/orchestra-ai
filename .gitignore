@@ -54,6 +54,12 @@ venv/
 
 # Pipeline rotte
 ollama/pipelines/failed/
+# Stato dei lavori di /video: contiene le richieste dell utente e il repository e pubblico
+ollama/pipelines/video_loop/lavori.json
+ollama/pipelines/video_loop/lezioni_aggiunte.md
+ollama/pipelines/video_loop/diario.md
+ollama/pipelines/video_loop/archivio/
+ollama/pipelines/video_loop/valves.json
 document-ai/config/valves_orchestra_manifold.json
 
 # --- Cache generata a runtime dal RAG service ---
@@ -79,3 +85,11 @@ document-ai/config/valves_orchestra_manifold.json
 # repository e pubblico. Resta sul disco (il container lo crea in ~/ai-sessioni/logs), ma non si versiona piu.
 # Deve stare DOPO la riga !/logs/ (vince l ultima regola che corrisponde).
 /logs/patterns.jsonl
+# Tempi e parametri dei clip di /regia (regia_strumenti.py): dati di esecuzione, cambiano a ogni uso.
+/logs/regia_tempi.jsonl
+# runtime del ciclo di regia (stato e diario con le richieste dell'utente)
+ollama/pipelines/regia_loop/
+
+# impostazioni e hook locali di Claude Code (personali)
+.claude/settings.local.json
+.claude/hooks/

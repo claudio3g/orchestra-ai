@@ -1,6 +1,12 @@
 """
-Orchestra Manifold v3.9.2 — Orchestra dual-GPU
+Orchestra Manifold v3.10.0 — Orchestra dual-GPU
 =============================================
+
+CHANGELOG v3.10.0 rispetto a v3.9.2 (29/11/2026, richiesta dell'utente: scene video da Orchestra):
+  VIDEO  Nuovo comando /video: passa la richiesta a video_loop.py (scena con dialoghi, suoni e musica su ComfyUI,
+         lavoro in background). /video stato e /video annulla per seguirlo e fermarlo.
+  REGIA  Nuovo comando /regia (1/12/2026): passa la richiesta a regia_loop.py (modello locale con gli strumenti di
+         video_templates/regia_strumenti.py su una scena previz); senza testo = stato.
 
 CHANGELOG v3.9.2 rispetto a v3.9.1 (28/11/2026, image_loop v3.0.0 con Z-Image):
   ZIMG   I messaggi di /generate non dicono piu' "SDXL": il motore lo sceglie image_loop
@@ -546,6 +552,8 @@ class Pipeline:
         self.pipelines = [{"id": "orchestra", "name": "🎼 Orchestra — AI Coordinator"}]
         self._image_loop_instance = None
         self._evolver_instance    = None
+        self._video_loop_instance = None
+        self._regia_loop_instance = None
         self._qdrant: Optional[QdrantClient] = None
         self._routing_ready       = False
         self._aux_healthy         = False   # EGPU-03: stato cache dell'Ollama aux
@@ -594,6 +602,12 @@ class Pipeline:
 
     def _load_evolver(self):
         return self._load_module_instance("orchestra_evolver.py", "_evolver_instance")
+
+    def _load_video_loop(self):
+        return self._load_module_instance("video_loop.py", "_video_loop_instance")
+
+    def _load_regia_loop(self):
+        return self._load_module_instance("regia_loop.py", "_regia_loop_instance")
 
     # =========================================================================
     # ROUTING — lazy init Qdrant con lock
@@ -1244,6 +1258,26 @@ class Pipeline:
         finally:
             _sdxl_lock.release()
 
+    def handle_video(self, text: str, user_id: str = "") -> str:
+        richiesta = text[len("/video"):].strip()
+        loop = self._load_video_loop()
+        if not loop:
+            return "❌ **video_loop.py non trovato.**"
+        if not richiesta:
+            richiesta = "stato"
+        _log("ORCHESTRA", f"→ VIDEO_LOOP | '{richiesta[:60]}'", user_id)
+        return loop.pipe(user_message=richiesta, model_id="video-loop",
+                         messages=[{"role": "user", "content": richiesta}], body={})
+
+    def handle_regia(self, text: str, user_id: str = "") -> str:
+        richiesta = text[len("/regia"):].strip() or "stato"
+        loop = self._load_regia_loop()
+        if not loop:
+            return "❌ **regia_loop.py non trovato.**"
+        _log("ORCHESTRA", f"→ REGIA_LOOP | '{richiesta[:60]}'", user_id)
+        return loop.pipe(user_message=richiesta, model_id="regia-loop",
+                         messages=[{"role": "user", "content": richiesta}], body={})
+
     def handle_rag(self, text: str, user_id: str = "", role: str = "user") -> Iterator[str]:
         parts   = text.split(None, 2)
         command = parts[1].lower() if len(parts) >= 2 else ""
@@ -1487,6 +1521,12 @@ class Pipeline:
         if lower.startswith("/generate"):
             log_event("generate_command", {"user": user_id, "prompt": text_clean[9:].strip()[:100]})
             return self.handle_generate(text_clean, user_id)
+        if lower.startswith("/video"):
+            log_event("video_command", {"user": user_id, "prompt": text_clean[6:].strip()[:100]})
+            return self.handle_video(text_clean, user_id)
+        if lower.startswith("/regia"):
+            log_event("regia_command", {"user": user_id, "prompt": text_clean[6:].strip()[:100]})
+            return self.handle_regia(text_clean, user_id)
         if lower.startswith("/rag"):
             return self.handle_rag(text_clean, user_id, role)
         if lower.startswith("/review"):
