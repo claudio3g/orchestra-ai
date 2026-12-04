@@ -122,6 +122,14 @@ I modelli sono salvati nel volume Docker `ollama-session`.
 
 ---
 
+### Nodi ComfyUI di Orchestra (`comfyui_nodes/`)
+
+- `comfyui_nodes/orchestra_pose/`: nodi `OrchestraDWPose` (IMAGE → `POSE_KEYPOINT`, 18 punti OpenPose in pixel per ogni persona)
+  e `OrchestraSalvaPosaJSON` (JSON in `ComfyUI/output/`, leggibile con `/history` e `/view`). DWPose ONNX **solo su CPU**
+  (mai la 3090), nessuna dipendenza `pip` in più, pesi in `ComfyUI/models/detection/dwpose/` scaricati una volta (Apache-2.0).
+  È collegato con `ln -s ../../comfyui_nodes/orchestra_pose ComfyUI/custom_nodes/orchestra_pose`. Il workflow API è
+  `workflows/posa_dwpose_api.json` e la prova è `comfyui_nodes/orchestra_pose/prova_api.py`. Dettagli nel README del pacchetto.
+
 ## Avvio dello stack
 
 ### Comando principale
