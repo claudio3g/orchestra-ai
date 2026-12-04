@@ -1,0 +1,6 @@
+{
+  "1": {"class_type": "LoadImage", "inputs": {"image": "fot_120_00003__previz.png"}},
+  "2": {"class_type": "OrchestraDWPose", "inputs": {"image": ["1", 0], "soglia_persona": 0.3, "soglia_punto": 0.3}},
+  "3": {"class_type": "OrchestraSalvaPosaJSON", "inputs": {"pose_keypoint": ["2", 0], "filename_prefix": "posa/fot_120_00003"}},
+  "4": {"class_type": "SaveImage", "inputs": {"images": ["2", 1], "filename_prefix": "posa/fot_120_00003_anteprima"}}
+}

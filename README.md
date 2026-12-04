@@ -605,6 +605,11 @@ orchestra-ai/
 │   └── requirements.txt
 │
 ├── workflows/
+│   └── posa_dwpose_api.json   # API workflow: image -> person pose JSON
+│
+├── comfyui_nodes/
+│   └── orchestra_pose/        # ComfyUI nodes OrchestraDWPose + OrchestraSalvaPosaJSON (DWPose ONNX, CPU only),
+│                              # symlinked into ComfyUI/custom_nodes/; see its README
 │
 ├── logs/
 │

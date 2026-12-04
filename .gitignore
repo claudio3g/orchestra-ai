@@ -15,6 +15,7 @@
 !/workflows/
 !/tests/
 !/docs/
+!/comfyui_nodes/
 
 # --- Rete di sicurezza: valida DENTRO le cartelle abilitate ---
 # Segreti e credenziali
