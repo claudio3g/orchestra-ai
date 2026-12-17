@@ -1,0 +1,18 @@
+# Una scena per paragrafo (riga vuota tra le scene). Le righe con # sono commenti.
+# Kiri e' il cagnolino dell'immagine; la padroncina e' descritta sempre con le stesse parole.
+
+Kiri, il cagnolino bianco e nero, dorme acciambellato nella sua cuccia morbida in un soggiorno accogliente, all'alba. Apre gli occhi, sbadiglia e si stiracchia.
+
+Kiri, il cagnolino bianco e nero, corre felice lungo un corridoio di casa illuminato dalla calda luce del sole del mattino che entra dalle finestre, con le orecchie che svolazzano.
+
+Kiri, il cagnolino bianco e nero, entra in una cameretta e salta sul letto dove dorme la sua padroncina, una bambina con i capelli castani lunghi e un pigiama azzurro, sotto una coperta rosa.
+
+Kiri, il cagnolino bianco e nero, e' in piedi SOPRA il letto, con le zampe sulla coperta rosa, accanto alla padroncina che dorme nel letto (bambina con i capelli castani lunghi, pigiama azzurro). Nella stessa cameretta, Kiri abbaia due volte verso di lei con la bocca aperta e la coda che scodinzola.
+
+Kiri, il cagnolino bianco e nero, si gira sul letto e vede un guanto bianco appoggiato sulla coperta rosa, accanto alla padroncina addormentata (bambina con i capelli castani lunghi, pigiama azzurro). Lo annusa incuriosito.
+
+Kiri, il cagnolino bianco e nero, e' sopra il letto nella stessa cameretta e tiene in bocca un guanto bianco di lana con cinque dita. Si volta verso la padroncina che dorme ancora nel letto sotto la coperta rosa (bambina con i capelli castani lunghi, pigiama azzurro) e la guarda con gli occhi spalancati e la coda che scodinzola: vuole giocare!
+
+# Scena parlata
+La padroncina (bambina con i capelli castani lunghi, pigiama azzurro) si e' svegliata ed e' seduta nel letto sotto la coperta rosa, primo piano frontale, guarda Kiri, il cagnolino bianco e nero seduto accanto a lei con il guanto bianco in bocca, e gli parla sorridendo.
+> bimba: Kiri! Ma sono le sette... Vuoi giocare con il mio guanto? E va bene, giochiamo!

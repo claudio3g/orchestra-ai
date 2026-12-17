@@ -1,0 +1,1585 @@
+{
+ "10": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "corto_volpe_protagonista.png"
+  },
+  "_meta": {
+   "title": "P1: immagine"
+  }
+ },
+ "4": {
+  "class_type": "PrimitiveString",
+  "inputs": {
+   "value": "volpacchiotto"
+  },
+  "_meta": {
+   "title": "P1: nome (protagonista; alias con la virgola)"
+  }
+ },
+ "7": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "corto_volpe_protagonista.png"
+  },
+  "_meta": {
+   "title": "P2: immagine"
+  }
+ },
+ "5": {
+  "class_type": "PrimitiveString",
+  "inputs": {
+   "value": ""
+  },
+  "_meta": {
+   "title": "P2: nome (vuoto = non usato; alias con la virgola)"
+  }
+ },
+ "8": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "corto_volpe_protagonista.png"
+  },
+  "_meta": {
+   "title": "P3: immagine"
+  }
+ },
+ "6": {
+  "class_type": "PrimitiveString",
+  "inputs": {
+   "value": ""
+  },
+  "_meta": {
+   "title": "P3: nome (vuoto = non usato; alias con la virgola)"
+  }
+ },
+ "14": {
+  "class_type": "PrimitiveString",
+  "inputs": {
+   "value": "volpe01"
+  },
+  "_meta": {
+   "title": "PROGETTO (cartella in output/corto/)"
+  }
+ },
+ "11": {
+  "class_type": "CortoStoria",
+  "inputs": {
+   "storia": "# Una scena per paragrafo (riga vuota tra le scene). Le righe con # sono commenti.\n# I personaggi sono quelli delle immagini P1-P3: chiamali sempre con il loro nome.\n# Chi e' in scena: lo trova dai nomi scritti, oppure [nome, nome] all'inizio del paragrafo.\n\nIl volpacchiotto si sveglia nella sua tana nel bosco, sbadiglia e si stiracchia felice alla luce del mattino.\n\nIl volpacchiotto cammina allegro lungo un sentiero pieno di fiori, saluta con la zampa gli uccellini sugli alberi.\n\nIl volpacchiotto trova una vecchia mappa sotto un sasso, la apre e la guarda con gli occhi spalancati per lo stupore.\n\n# Scena parlata: le righe con > sono battute (nome della voce: testo). Si anima con LTX-2.3 sulla voce.\nPrimo piano del volpacchiotto che tiene la mappa tra le zampe e parla emozionato guardando verso di noi.\n> volpacchiotto: Una mappa del tesoro! Chissa' dove porta... Andiamo a scoprirlo!",
+   "progetto": [
+    "14",
+    0
+   ],
+   "divisione": "paragrafi",
+   "scene_da_fare": "tutte",
+   "seme_base": 1000,
+   "fotogrammi": 81,
+   "fps": 16
+  },
+  "_meta": {
+   "title": "STORIA: una scena per paragrafo"
+  }
+ },
+ "13": {
+  "class_type": "PreviewAny",
+  "inputs": {
+   "source": [
+    "11",
+    3
+   ]
+  },
+  "_meta": {
+   "title": "Scene trovate (* = da fare)"
+  }
+ },
+ "15": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "Create a new frame of a 2D cartoon animated short film. Keep every character exactly as in its reference picture: same face, eyes, fur, colours, clothes and accessories, same proportions, same drawing style. Wide 16:9 shot with a complete detailed cartoon background, clean bold outlines, flat cel shading, soft pastel colours. Scene:"
+  },
+  "_meta": {
+   "title": "ISTRUZIONE fotogramma chiave (inglese)"
+  }
+ },
+ "16": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "2D cartoon animation, smooth and expressive character animation, consistent character design, clean bold outlines, flat cel shading, soft pastel colours, gentle camera movement."
+  },
+  "_meta": {
+   "title": "STILE del video (inglese)"
+  }
+ },
+ "12": {
+  "class_type": "CortoVoci",
+  "inputs": {
+   "scene": [
+    "11",
+    0
+   ],
+   "voci": "# nome = descrizione della voce (inglese)   oppure   nome = file.wav | testo detto nel file (in input/)\n# Il nome e' quello delle battute nella storia:  > nome: testo\nvolpacchiotto = A cheerful young boy's voice, bright, playful and curious, lively and expressive intonation.",
+   "gpu": "4060",
+   "seme": 1
+  },
+  "_meta": {
+   "title": "VOCI dei personaggi (Qwen3-TTS, container)"
+  }
+ },
+ "19": {
+  "class_type": "PreviewAny",
+  "inputs": {
+   "source": [
+    "12",
+    1
+   ]
+  },
+  "_meta": {
+   "title": "Voci create"
+  }
+ },
+ "20": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "Qwen-Image-Edit/qwen-image-edit-2511-Q5_K_M.gguf"
+  },
+  "_meta": {
+   "title": "UnetLoaderGGUF"
+  }
+ },
+ "21": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  },
+  "_meta": {
+   "title": "CLIPLoader"
+  }
+ },
+ "22": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_vae.safetensors"
+  },
+  "_meta": {
+   "title": "VAELoader"
+  }
+ },
+ "23": {
+  "class_type": "ModelComputeDtype",
+  "inputs": {
+   "model": [
+    "20",
+    0
+   ],
+   "dtype": "bf16"
+  },
+  "_meta": {
+   "title": "bf16 (fp16 = immagine nera)"
+  }
+ },
+ "24": {
+  "class_type": "ModelSamplingAuraFlow",
+  "inputs": {
+   "model": [
+    "23",
+    0
+   ],
+   "shift": 3.1
+  },
+  "_meta": {
+   "title": "ModelSamplingAuraFlow"
+  }
+ },
+ "25": {
+  "class_type": "CFGNorm",
+  "inputs": {
+   "model": [
+    "24",
+    0
+   ],
+   "strength": 1.0
+  },
+  "_meta": {
+   "title": "CFGNorm"
+  }
+ },
+ "26": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "25",
+    0
+   ],
+   "lora_name": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
+   "strength_model": 1.0
+  },
+  "_meta": {
+   "title": "LoraLoaderModelOnly"
+  }
+ },
+ "27": {
+  "class_type": "FluxKontextImageScale",
+  "inputs": {
+   "image": [
+    "10",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "FluxKontextImageScale"
+  }
+ },
+ "28": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "21",
+    0
+   ],
+   "vae": [
+    "22",
+    0
+   ],
+   "image1": [
+    "27",
+    0
+   ],
+   "prompt": ""
+  },
+  "_meta": {
+   "title": "negativo (vuoto)"
+  }
+ },
+ "29": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "28",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  },
+  "_meta": {
+   "title": "FluxKontextMultiReferenceLatentMethod"
+  }
+ },
+ "18": {
+  "class_type": "EmptySD3LatentImage",
+  "inputs": {
+   "width": 1280,
+   "height": 720,
+   "batch_size": 1
+  },
+  "_meta": {
+   "title": "dimensione fotogramma chiave"
+  }
+ },
+ "30": {
+  "class_type": "StartLoop",
+  "inputs": {
+   "mode": "List",
+   "mode.list": [
+    "12",
+    0
+   ],
+   "cache_iterations": false
+  },
+  "_meta": {
+   "title": "Ciclo scene: fotogrammi chiave"
+  }
+ },
+ "31": {
+  "class_type": "CortoScena",
+  "inputs": {
+   "scena": [
+    "30",
+    3
+   ]
+  },
+  "_meta": {
+   "title": "CortoScena"
+  }
+ },
+ "32": {
+  "class_type": "CortoPersonaggi",
+  "inputs": {
+   "scena": [
+    "30",
+    3
+   ],
+   "istruzione": [
+    "15",
+    0
+   ],
+   "p1": [
+    "10",
+    0
+   ],
+   "nome_p1": [
+    "4",
+    0
+   ],
+   "p2": [
+    "7",
+    0
+   ],
+   "nome_p2": [
+    "5",
+    0
+   ],
+   "p3": [
+    "8",
+    0
+   ],
+   "nome_p3": [
+    "6",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "personaggi in scena -> image1-3 + prompt"
+  }
+ },
+ "33": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "21",
+    0
+   ],
+   "vae": [
+    "22",
+    0
+   ],
+   "image1": [
+    "32",
+    0
+   ],
+   "image2": [
+    "32",
+    1
+   ],
+   "image3": [
+    "32",
+    2
+   ],
+   "prompt": [
+    "32",
+    3
+   ]
+  },
+  "_meta": {
+   "title": "TextEncodeQwenImageEditPlus"
+  }
+ },
+ "34": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "33",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  },
+  "_meta": {
+   "title": "FluxKontextMultiReferenceLatentMethod"
+  }
+ },
+ "35": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "26",
+    0
+   ],
+   "positive": [
+    "34",
+    0
+   ],
+   "negative": [
+    "29",
+    0
+   ],
+   "latent_image": [
+    "18",
+    0
+   ],
+   "seed": [
+    "31",
+    2
+   ],
+   "steps": 8,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  },
+  "_meta": {
+   "title": "KSampler"
+  }
+ },
+ "36": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "35",
+    0
+   ],
+   "vae": [
+    "22",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "VAEDecode"
+  }
+ },
+ "37": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "36",
+    0
+   ],
+   "filename_prefix": [
+    "31",
+    3
+   ]
+  },
+  "_meta": {
+   "title": "fotogramma chiave salvato"
+  }
+ },
+ "38": {
+  "class_type": "EndLoop",
+  "inputs": {
+   "output_value": [
+    "30",
+    3
+   ],
+   "terminations.termination0": [
+    "37",
+    0
+   ],
+   "accumulate": true
+  },
+  "_meta": {
+   "title": "fine ciclo A (elenco scene)"
+  }
+ },
+ "50": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "Wan2.2/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+   "weight_dtype": "default"
+  },
+  "_meta": {
+   "title": "UNETLoader"
+  }
+ },
+ "51": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "Wan2.2/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+   "weight_dtype": "default"
+  },
+  "_meta": {
+   "title": "UNETLoader"
+  }
+ },
+ "52": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "50",
+    0
+   ],
+   "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+   "strength_model": 1.0
+  },
+  "_meta": {
+   "title": "LoraLoaderModelOnly"
+  }
+ },
+ "53": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "51",
+    0
+   ],
+   "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+   "strength_model": 1.0
+  },
+  "_meta": {
+   "title": "LoraLoaderModelOnly"
+  }
+ },
+ "54": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "52",
+    0
+   ],
+   "shift": 5.0
+  },
+  "_meta": {
+   "title": "ModelSamplingSD3"
+  }
+ },
+ "55": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "53",
+    0
+   ],
+   "shift": 5.0
+  },
+  "_meta": {
+   "title": "ModelSamplingSD3"
+  }
+ },
+ "56": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "type": "wan",
+   "device": "default"
+  },
+  "_meta": {
+   "title": "CLIPLoader"
+  }
+ },
+ "57": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "wan_2.1_vae.safetensors"
+  },
+  "_meta": {
+   "title": "VAELoader"
+  }
+ },
+ "58": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "56",
+    0
+   ],
+   "text": ""
+  },
+  "_meta": {
+   "title": "negativo (ignorato con cfg 1)"
+  }
+ },
+ "60": {
+  "class_type": "StartLoop",
+  "inputs": {
+   "mode": "List",
+   "mode.list": [
+    "38",
+    0
+   ],
+   "cache_iterations": false
+  },
+  "_meta": {
+   "title": "Ciclo scene: animazione"
+  }
+ },
+ "61": {
+  "class_type": "CortoScena",
+  "inputs": {
+   "scena": [
+    "60",
+    3
+   ]
+  },
+  "_meta": {
+   "title": "CortoScena"
+  }
+ },
+ "62": {
+  "class_type": "CortoChiave",
+  "inputs": {
+   "scena": [
+    "60",
+    3
+   ]
+  },
+  "_meta": {
+   "title": "CortoChiave"
+  }
+ },
+ "63": {
+  "class_type": "StringConcatenate",
+  "inputs": {
+   "string_a": [
+    "16",
+    0
+   ],
+   "string_b": [
+    "61",
+    0
+   ],
+   "delimiter": " "
+  },
+  "_meta": {
+   "title": "prompt video"
+  }
+ },
+ "64": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "56",
+    0
+   ],
+   "text": [
+    "63",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "CLIPTextEncode"
+  }
+ },
+ "65": {
+  "class_type": "WanImageToVideo",
+  "inputs": {
+   "positive": [
+    "64",
+    0
+   ],
+   "negative": [
+    "58",
+    0
+   ],
+   "vae": [
+    "57",
+    0
+   ],
+   "start_image": [
+    "62",
+    0
+   ],
+   "width": 1024,
+   "height": 576,
+   "length": [
+    "61",
+    5
+   ],
+   "batch_size": 1
+  },
+  "_meta": {
+   "title": "dimensione e durata del clip"
+  }
+ },
+ "66": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "54",
+    0
+   ],
+   "positive": [
+    "65",
+    0
+   ],
+   "negative": [
+    "65",
+    1
+   ],
+   "latent_image": [
+    "65",
+    2
+   ],
+   "add_noise": "enable",
+   "noise_seed": [
+    "61",
+    2
+   ],
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "start_at_step": 0,
+   "end_at_step": 2,
+   "return_with_leftover_noise": "enable"
+  },
+  "_meta": {
+   "title": "passi 0-2 (high noise)"
+  }
+ },
+ "67": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "55",
+    0
+   ],
+   "positive": [
+    "65",
+    0
+   ],
+   "negative": [
+    "65",
+    1
+   ],
+   "latent_image": [
+    "66",
+    0
+   ],
+   "add_noise": "disable",
+   "noise_seed": 0,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "start_at_step": 2,
+   "end_at_step": 10000,
+   "return_with_leftover_noise": "disable"
+  },
+  "_meta": {
+   "title": "passi 2-4 (low noise)"
+  }
+ },
+ "68": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "67",
+    0
+   ],
+   "vae": [
+    "57",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "VAEDecode"
+  }
+ },
+ "69": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "68",
+    0
+   ],
+   "fps": [
+    "61",
+    6
+   ]
+  },
+  "_meta": {
+   "title": "CreateVideo"
+  }
+ },
+ "70": {
+  "class_type": "CortoClip",
+  "inputs": {
+   "scena": [
+    "60",
+    3
+   ],
+   "quali": "mute",
+   "video": [
+    "69",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "clip della scena (solo scene mute)"
+  }
+ },
+ "71": {
+  "class_type": "EndLoop",
+  "inputs": {
+   "output_value": [
+    "60",
+    3
+   ],
+   "terminations.termination0": [
+    "70",
+    0
+   ],
+   "accumulate": true
+  },
+  "_meta": {
+   "title": "fine ciclo B (elenco scene)"
+  }
+ },
+ "80": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "acestep_v1.5_turbo.safetensors",
+   "weight_dtype": "default"
+  },
+  "_meta": {
+   "title": "UNETLoader"
+  }
+ },
+ "81": {
+  "class_type": "DualCLIPLoader",
+  "inputs": {
+   "clip_name1": "qwen_0.6b_ace15.safetensors",
+   "clip_name2": "qwen_1.7b_ace15.safetensors",
+   "type": "ace",
+   "device": "default"
+  },
+  "_meta": {
+   "title": "DualCLIPLoader"
+  }
+ },
+ "82": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ace_1.5_vae.safetensors"
+  },
+  "_meta": {
+   "title": "VAELoader"
+  }
+ },
+ "83": {
+  "class_type": "ModelSamplingAuraFlow",
+  "inputs": {
+   "model": [
+    "80",
+    0
+   ],
+   "shift": 3.0
+  },
+  "_meta": {
+   "title": "ModelSamplingAuraFlow"
+  }
+ },
+ "84": {
+  "class_type": "TextEncodeAceStepAudio1.5",
+  "inputs": {
+   "clip": [
+    "81",
+    0
+   ],
+   "tags": "Playful whimsical orchestral music for a children's cartoon, pizzicato strings, glockenspiel, clarinet, light percussion, cheerful and adventurous. Instrumental only, no vocals.",
+   "lyrics": "[Instrumental]",
+   "seed": 7,
+   "bpm": 100,
+   "duration": [
+    "11",
+    2
+   ],
+   "timesignature": "4",
+   "language": "en",
+   "keyscale": "C major",
+   "generate_audio_codes": true,
+   "cfg_scale": 2.0,
+   "temperature": 0.4,
+   "top_p": 0.9,
+   "top_k": 0,
+   "min_p": 0.0
+  },
+  "_meta": {
+   "title": "MUSICA: descrizione"
+  }
+ },
+ "85": {
+  "class_type": "ConditioningZeroOut",
+  "inputs": {
+   "conditioning": [
+    "84",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ConditioningZeroOut"
+  }
+ },
+ "86": {
+  "class_type": "EmptyAceStep1.5LatentAudio",
+  "inputs": {
+   "seconds": [
+    "11",
+    2
+   ],
+   "batch_size": 1
+  },
+  "_meta": {
+   "title": "EmptyAceStep1.5LatentAudio"
+  }
+ },
+ "87": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "83",
+    0
+   ],
+   "positive": [
+    "84",
+    0
+   ],
+   "negative": [
+    "85",
+    0
+   ],
+   "latent_image": [
+    "86",
+    0
+   ],
+   "seed": 7,
+   "steps": 8,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  },
+  "_meta": {
+   "title": "KSampler"
+  }
+ },
+ "88": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "87",
+    0
+   ],
+   "vae": [
+    "82",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "VAEDecodeAudio"
+  }
+ },
+ "140": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "LTX-2.3/ltx-2.3-22b-distilled-1.1-Q5_K_M.gguf"
+  },
+  "_meta": {
+   "title": "UnetLoaderGGUF"
+  }
+ },
+ "141": {
+  "class_type": "LTXAVTextEncoderLoader",
+  "inputs": {
+   "text_encoder": "gemma_3_12B_it_fp8_scaled.safetensors",
+   "ckpt_name": "LTX-2.3/ltx-2.3-22b-distilled_embeddings_connectors.safetensors",
+   "device": "default"
+  },
+  "_meta": {
+   "title": "LTXAVTextEncoderLoader"
+  }
+ },
+ "142": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ltx-2.3-22b-distilled_video_vae.safetensors"
+  },
+  "_meta": {
+   "title": "VAELoader"
+  }
+ },
+ "143": {
+  "class_type": "LTXVAudioVAELoader",
+  "inputs": {
+   "ckpt_name": "LTX-2.3/ltx-2.3-22b-distilled_audio_vae.safetensors"
+  },
+  "_meta": {
+   "title": "LTXVAudioVAELoader"
+  }
+ },
+ "144": {
+  "class_type": "LatentUpscaleModelLoader",
+  "inputs": {
+   "model_name": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors"
+  },
+  "_meta": {
+   "title": "LatentUpscaleModelLoader"
+  }
+ },
+ "106": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "141",
+    0
+   ],
+   "text": "blurry, distorted face, deformed mouth, extra limbs, photorealistic, 3d render, text, subtitles, watermark, flicker"
+  },
+  "_meta": {
+   "title": "negativo LTX"
+  }
+ },
+ "113": {
+  "class_type": "SolidMask",
+  "inputs": {
+   "value": 0.0,
+   "width": 1024,
+   "height": 1024
+  },
+  "_meta": {
+   "title": "maschera 0 = voce fissa"
+  }
+ },
+ "118": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  },
+  "_meta": {
+   "title": "KSamplerSelect"
+  }
+ },
+ "119": {
+  "class_type": "ManualSigmas",
+  "inputs": {
+   "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+  },
+  "_meta": {
+   "title": "sigma stadio 1"
+  }
+ },
+ "129": {
+  "class_type": "ManualSigmas",
+  "inputs": {
+   "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+  },
+  "_meta": {
+   "title": "sigma stadio 2"
+  }
+ },
+ "100": {
+  "class_type": "StartLoop",
+  "inputs": {
+   "mode": "List",
+   "mode.list": [
+    "71",
+    0
+   ],
+   "cache_iterations": false
+  },
+  "_meta": {
+   "title": "Ciclo scene: parlate"
+  }
+ },
+ "101": {
+  "class_type": "CortoScena",
+  "inputs": {
+   "scena": [
+    "100",
+    3
+   ]
+  },
+  "_meta": {
+   "title": "CortoScena"
+  }
+ },
+ "102": {
+  "class_type": "CortoChiave",
+  "inputs": {
+   "scena": [
+    "100",
+    3
+   ]
+  },
+  "_meta": {
+   "title": "CortoChiave"
+  }
+ },
+ "103": {
+  "class_type": "CortoParlato",
+  "inputs": {
+   "scena": [
+    "100",
+    3
+   ]
+  },
+  "_meta": {
+   "title": "CortoParlato"
+  }
+ },
+ "104": {
+  "class_type": "StringConcatenate",
+  "inputs": {
+   "string_a": [
+    "16",
+    0
+   ],
+   "string_b": [
+    "103",
+    3
+   ],
+   "delimiter": " "
+  },
+  "_meta": {
+   "title": "prompt scena parlata"
+  }
+ },
+ "105": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "141",
+    0
+   ],
+   "text": [
+    "104",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "CLIPTextEncode"
+  }
+ },
+ "107": {
+  "class_type": "LTXVConditioning",
+  "inputs": {
+   "positive": [
+    "105",
+    0
+   ],
+   "negative": [
+    "106",
+    0
+   ],
+   "frame_rate": 24.0
+  },
+  "_meta": {
+   "title": "LTXVConditioning"
+  }
+ },
+ "108": {
+  "class_type": "LTXVPreprocess",
+  "inputs": {
+   "image": [
+    "102",
+    0
+   ],
+   "img_compression": 18
+  },
+  "_meta": {
+   "title": "LTXVPreprocess"
+  }
+ },
+ "109": {
+  "class_type": "EmptyLTXVLatentVideo",
+  "inputs": {
+   "width": 512,
+   "height": 288,
+   "length": [
+    "103",
+    1
+   ],
+   "batch_size": 1
+  },
+  "_meta": {
+   "title": "meta' risoluzione (poi x2 = 1024x576)"
+  }
+ },
+ "110": {
+  "class_type": "LTXVImgToVideoInplace",
+  "inputs": {
+   "vae": [
+    "142",
+    0
+   ],
+   "image": [
+    "108",
+    0
+   ],
+   "latent": [
+    "109",
+    0
+   ],
+   "strength": 0.7,
+   "bypass": false
+  },
+  "_meta": {
+   "title": "LTXVImgToVideoInplace"
+  }
+ },
+ "112": {
+  "class_type": "LTXVAudioVAEEncode",
+  "inputs": {
+   "audio": [
+    "103",
+    0
+   ],
+   "audio_vae": [
+    "143",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LTXVAudioVAEEncode"
+  }
+ },
+ "114": {
+  "class_type": "SetLatentNoiseMask",
+  "inputs": {
+   "samples": [
+    "112",
+    0
+   ],
+   "mask": [
+    "113",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "SetLatentNoiseMask"
+  }
+ },
+ "115": {
+  "class_type": "LTXVConcatAVLatent",
+  "inputs": {
+   "video_latent": [
+    "110",
+    0
+   ],
+   "audio_latent": [
+    "114",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LTXVConcatAVLatent"
+  }
+ },
+ "116": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": [
+    "101",
+    2
+   ]
+  },
+  "_meta": {
+   "title": "RandomNoise"
+  }
+ },
+ "117": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "model": [
+    "140",
+    0
+   ],
+   "positive": [
+    "107",
+    0
+   ],
+   "negative": [
+    "107",
+    1
+   ],
+   "cfg": 1.0
+  },
+  "_meta": {
+   "title": "CFGGuider"
+  }
+ },
+ "120": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "116",
+    0
+   ],
+   "guider": [
+    "117",
+    0
+   ],
+   "sampler": [
+    "118",
+    0
+   ],
+   "sigmas": [
+    "119",
+    0
+   ],
+   "latent_image": [
+    "115",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "stadio 1"
+  }
+ },
+ "121": {
+  "class_type": "LTXVSeparateAVLatent",
+  "inputs": {
+   "av_latent": [
+    "120",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LTXVSeparateAVLatent"
+  }
+ },
+ "122": {
+  "class_type": "LTXVCropGuides",
+  "inputs": {
+   "positive": [
+    "107",
+    0
+   ],
+   "negative": [
+    "107",
+    1
+   ],
+   "latent": [
+    "121",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LTXVCropGuides"
+  }
+ },
+ "123": {
+  "class_type": "LTXVLatentUpsampler",
+  "inputs": {
+   "samples": [
+    "122",
+    2
+   ],
+   "upscale_model": [
+    "144",
+    0
+   ],
+   "vae": [
+    "142",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LTXVLatentUpsampler"
+  }
+ },
+ "124": {
+  "class_type": "LTXVImgToVideoInplace",
+  "inputs": {
+   "vae": [
+    "142",
+    0
+   ],
+   "image": [
+    "108",
+    0
+   ],
+   "latent": [
+    "123",
+    0
+   ],
+   "strength": 1.0,
+   "bypass": false
+  },
+  "_meta": {
+   "title": "LTXVImgToVideoInplace"
+  }
+ },
+ "126": {
+  "class_type": "LTXVConcatAVLatent",
+  "inputs": {
+   "video_latent": [
+    "124",
+    0
+   ],
+   "audio_latent": [
+    "114",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LTXVConcatAVLatent"
+  }
+ },
+ "127": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "model": [
+    "140",
+    0
+   ],
+   "positive": [
+    "122",
+    0
+   ],
+   "negative": [
+    "122",
+    1
+   ],
+   "cfg": 1.0
+  },
+  "_meta": {
+   "title": "CFGGuider"
+  }
+ },
+ "128": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 42
+  },
+  "_meta": {
+   "title": "RandomNoise"
+  }
+ },
+ "130": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "128",
+    0
+   ],
+   "guider": [
+    "127",
+    0
+   ],
+   "sampler": [
+    "118",
+    0
+   ],
+   "sigmas": [
+    "129",
+    0
+   ],
+   "latent_image": [
+    "126",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "stadio 2"
+  }
+ },
+ "131": {
+  "class_type": "LTXVSeparateAVLatent",
+  "inputs": {
+   "av_latent": [
+    "130",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "LTXVSeparateAVLatent"
+  }
+ },
+ "132": {
+  "class_type": "VAEDecodeTiled",
+  "inputs": {
+   "samples": [
+    "131",
+    0
+   ],
+   "vae": [
+    "142",
+    0
+   ],
+   "tile_size": 768,
+   "overlap": 64,
+   "temporal_size": 4096,
+   "temporal_overlap": 4
+  },
+  "_meta": {
+   "title": "VAEDecodeTiled"
+  }
+ },
+ "133": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "132",
+    0
+   ],
+   "audio": [
+    "103",
+    0
+   ],
+   "fps": 24.0
+  },
+  "_meta": {
+   "title": "video + voce originale"
+  }
+ },
+ "134": {
+  "class_type": "CortoClip",
+  "inputs": {
+   "scena": [
+    "100",
+    3
+   ],
+   "quali": "parlate",
+   "video": [
+    "133",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "clip della scena (solo scene parlate)"
+  }
+ },
+ "135": {
+  "class_type": "EndLoop",
+  "inputs": {
+   "output_value": [
+    "100",
+    3
+   ],
+   "terminations.termination0": [
+    "134",
+    0
+   ],
+   "accumulate": true
+  },
+  "_meta": {
+   "title": "fine ciclo C"
+  }
+ },
+ "90": {
+  "class_type": "CortoMontaggio",
+  "inputs": {
+   "progetto": [
+    "14",
+    0
+   ],
+   "numero_scene": [
+    "11",
+    1
+   ],
+   "attendi": [
+    "135",
+    0
+   ],
+   "musica": [
+    "88",
+    0
+   ],
+   "volume_musica": 0.8
+  },
+  "_meta": {
+   "title": "FILM: unisce l'ultimo clip di ogni scena"
+  }
+ },
+ "91": {
+  "class_type": "PreviewAny",
+  "inputs": {
+   "source": [
+    "90",
+    1
+   ]
+  },
+  "_meta": {
+   "title": "Rapporto del montaggio"
+  }
+ }
+}
