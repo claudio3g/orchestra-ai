@@ -23,6 +23,10 @@ ln -s ../../comfyui_nodes/corto ~/ai-sessioni/ComfyUI/custom_nodes/corto
    **Chi è in scena**: per ogni scena *Corto: personaggi* passa a Qwen-Image-Edit solo le immagini dei personaggi
    nominati nel testo o che hanno battute (se nessuno, P1), e scrive nel prompt `Picture 1: Kiri. Picture 2: padroncina.`
    Per sceglierli a mano: `[Kiri, padroncina]` oppure `[P1,P3]` all'inizio del paragrafo.
+   **Luogo** (1.3.0): `[Kiri, padroncina @ cucina]` (oppure solo `[@ cucina]`). Se esiste
+   `ComfyUI/output/corto/<progetto>/luogo_cucina.png` (una tavola dell'ambiente, senza personaggi) e restano posti
+   tra le 3 immagini di Qwen-Image-Edit, viene passata come ultima immagine con l'indicazione di usarla solo per
+   il luogo. Senza tavola vale la descrizione scritta nel paragrafo.
 4. **Scene parlate** (facoltative): nel paragrafo della scena, una riga per battuta che inizia con `>`:
    ```
    La bambina e' seduta nel letto, primo piano frontale, e parla a Kiri sorridendo.
@@ -90,6 +94,9 @@ Ogni comando scrive anche la versione API (`*_api.json`), utile per lanciare il 
 
 ## Versioni
 
+- **1.3.0**: luogo della scena con `@ luogo` tra le parentesi quadre e tavola dell'ambiente facoltativa
+  (`luogo_<nome>.png`); usato anche dal ponte `ai-tools/regia-codice/flusso/corto.py` (Hermes scrive `corto.json`,
+  il regista riempie questo workflow e lo esegue).
 - **1.2.0**: fino a 3 personaggi (P1–P3) con scelta automatica di chi è in scena; variante Kiri con la padroncina parlante.
 - **1.1.0**: scene parlate (Qwen3-TTS nel container + labiale LTX-2.3), montaggio a 24 fps con voci e musica abbassata.
 - **1.0.0**: storia → fotogrammi chiave (Qwen-Image-Edit) → clip (Wan 2.2) → musica (ACE-Step) → film.
