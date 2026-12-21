@@ -837,6 +837,7 @@ ComfyUI **is part of the working system**: the `/generate` command runs `ollama/
 
 - ComfyUI runs as a **host process on port 8188**. The launcher starts it in the foreground at the end (step 8); `start_comfyui.sh` is a standalone alternative.
 - It is pinned to the GPU of `ORCHESTRA_COMFY_ROLE` with `CUDA_VISIBLE_DEVICES=<UUID>`. On the 3090 no memory flag is passed (VAE stays on GPU); on small GPUs `--cpu-vae` is used (plus `--lowvram` in `start_comfyui.sh`). `--normalvram` is no longer passed: it was removed from ComfyUI (it was the default).
+- `start_comfyui.sh` passes `--disable-cuda-malloc` (without it LTX-2.3 GGUF aborts with `CUDA error: invalid argument`). Before starting it stops if port 8188 is already in use, unloads the Ollama models from GPU memory (ports 11499, 11498, 11435, 11436; they reload on the next request) and waits for the ComfyUI GPU to be free (`COMFY_FORZA=1` starts anyway).
 - Open WebUI uses `COMFYUI_BASE_URL=http://172.17.0.1:8188`, while the `image_loop` valve `comfyui_url` defaults to `http://172.19.0.1:8188` (the `ollama_default` gateway); both are covered by the `ufw` rules.
 - The RAG service runs in ComfyUI's virtualenv.
 
