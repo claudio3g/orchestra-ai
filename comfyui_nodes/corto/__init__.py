@@ -34,7 +34,7 @@ from PIL import Image, ImageOps
 import folder_paths
 from comfy_api.latest import Types
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 IMMAGINE_TTS = "ai-tools-qwentts:1"  # ai-tools/strumenti/qwentts: Qwen3-TTS in Docker, niente sul venv di ComfyUI
 FPS_PARLATO = 24                     # LTX-2.3 lavora a 24 fps; il film finale e' a 24 fps
 FRASE_CAMPIONE = "Ciao! Oggi e' proprio una bella giornata. Vieni a giocare con me? Dai, andiamo!"
@@ -75,11 +75,13 @@ def _dividi(storia, modo):
                 blocchi.append((t, b))
     scene = []
     for t, b in blocchi:
-        chi_c = None
+        chi_c, luogo = None, None
         if t:
             m = re.match(r"\[([^\]]*)\]\s*", t[0])
             if m:
-                chi_c = [x.strip().lower() for x in m.group(1).split(",") if x.strip()]
+                dentro, _, luogo = m.group(1).partition("@")   # [chi, chi @ luogo] (1.3.0)
+                luogo = luogo.strip().lower() or None
+                chi_c = [x.strip().lower() for x in dentro.split(",") if x.strip()] or None
                 t = [t[0][m.end():]] + t[1:]
         battute = []
         for r in b:
@@ -87,7 +89,7 @@ def _dividi(storia, modo):
             if not m:
                 raise ValueError(f"Battuta senza 'chi:' -> {r}   (scrivi ad es.  > bimba: Ciao Kiri!)")
             battute.append({"chi": m.group(1).strip().lower(), "testo": m.group(2).strip()})
-        scene.append((" ".join(" ".join(t).split()), battute, chi_c))
+        scene.append((" ".join(" ".join(t).split()), battute, chi_c, luogo))
     return scene
 
 
@@ -152,16 +154,17 @@ class CortoStoria:
         nome, _ = _cartella(progetto)
         scelte = _scelte(scene_da_fare, len(testi))
         scene, elenco, durata = [], [], 0.0
-        for n, (testo, battute, chi_c) in enumerate(testi, 1):
+        for n, (testo, battute, chi_c, luogo) in enumerate(testi, 1):
             segno = "*" if n in scelte else " "
-            etichetta = f"[{', '.join(chi_c)}] " if chi_c else ""
+            etichetta = ("[" + (", ".join(chi_c or []) + (" @ " + luogo if luogo else "")).strip() + "] " if chi_c or luogo else "")
             elenco.append(f"{segno} {n:3d}. {'[PARLA] ' if battute else ''}{etichetta}{testo}")
             elenco += [f"         > {b['chi']}: {b['testo']}" for b in battute]
             durata += _stima_parlato(battute) if battute else (fotogrammi - 1) / fps
             if n in scelte:
-                scene.append({"numero": n, "testo": testo, "battute": battute, "personaggi": chi_c, "progetto": nome,
+                scene.append({"numero": n, "testo": testo, "battute": battute, "personaggi": chi_c, "luogo": luogo,
+                              "progetto": nome,
                               "seme": seme_base + n, "fotogrammi": fotogrammi, "fps": fps})
-        parlate = sum(1 for _, b, _c in testi if b)
+        parlate = sum(1 for _, b, _c, _l in testi if b)
         elenco.insert(0, f"progetto {nome}: {len(testi)} scene ({parlate} parlate), {len(scene)} da fare (*), "
                          f"film ~{durata:.1f} s")
         return (scene, len(testi), durata, "\n".join(elenco))
@@ -265,14 +268,32 @@ class CortoPersonaggi:
                          for a in nomi[i])]
         return scelti or [0]
 
+    @staticmethod
+    def tavola(scena):
+        if not scena.get("luogo"):
+            return None
+        _, cartella = _cartella(scena["progetto"])
+        f = os.path.join(cartella, f"luogo_{re.sub(r'[^a-z0-9_-]+', '_', scena['luogo'])}.png")
+        if not os.path.isfile(f):
+            return None
+        img = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+        return torch.from_numpy(np.asarray(img, dtype=np.float32) / 255.0)[None]
+
     def run(self, scena, istruzione, p1, nome_p1, p2=None, nome_p2="", p3=None, nome_p3=""):
         immagini = [p1, p2, p3]
         nomi = [_alias(nome_p1) or ["the main character"], _alias(nome_p2) if p2 is not None else [],
                 _alias(nome_p3) if p3 is not None else []]
         scelti = self.scegli(scena, nomi)
-        uscite = [_scala_kontext(immagini[i]) for i in scelti] + [None] * (3 - len(scelti))
+        uscite = [_scala_kontext(immagini[i]) for i in scelti]
         chi = [nomi[i][0] for i in scelti]
         mappa = " ".join(f"Picture {k}: {c}." for k, c in enumerate(chi, 1))
+        # 1.3.0: tavola del set output/corto/<progetto>/luogo_<nome>.png come riferimento in piu' (max 3 immagini)
+        tavola = self.tavola(scena)
+        if tavola is not None and len(uscite) < 3:
+            uscite.append(_scala_kontext(tavola))
+            mappa += (f" Picture {len(uscite)}: the setting, use it only for the place, background, furniture and "
+                      f"colors; it contains no characters.")
+        uscite += [None] * (3 - len(uscite))
         solo = (f" Only {', '.join(chi[:-1]) + ' and ' + chi[-1] if len(chi) > 1 else chi[0]} "
                 f"from the reference pictures appear{'s' if len(chi) == 1 else ''} in this frame.")
         prompt = f"{mappa}{solo} {istruzione.strip()} {scena['testo']}"
